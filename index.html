@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026-2 생성형 AI 구매 계정 안내</title>
+  <script>
+    /* ★ 아래 따옴표 안에 복사하신 Apps Script 웹 앱 URL(/exec)을 붙여넣으세요 ★ */
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxuoqokB7M6NWyv43nT8S0K5kkQo_85snhRz3t6SPksV5Z0kMxFQu5hjtkFuskvr4u0/exec';
+  </script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --guide-bg: #eef2ff;
+      --guide-border: #c7d2fe;
+      --guide-text: #3730a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      font-size: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .choice-card {
+      display: block;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .choice-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 10px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .choice-box .main {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .choice-box .sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .choice-card input[type="radio"]:checked + .choice-box {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .choice-card input[type="radio"]:checked + .choice-box .sub {
+      color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 52px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .submit-btn:active {
+      background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .error-box {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    #resultSection {
+      display: none;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .service-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .cred-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .cred-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cred-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cred-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-card {
+      display: none;
+      background: var(--guide-bg);
+      border: 1.5px solid var(--guide-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .guide-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--guide-text);
+      margin-bottom: 10px;
+    }
+
+    .guide-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 46px;
+      border-radius: 11px;
+      background: #4338ca;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .notice-card {
+      background: var(--warn-bg);
+      border: 1.5px solid #fcd34d;
+      border-left: 5px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .notice-header {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--warn-text);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #fbbf24;
+    }
+
+    .notice-content {
+      font-size: 13.5px;
+      color: #451a03;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .notice-content p {
+      margin: 0 0 8px;
+    }
+
+    .notice-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-highlight-line {
+      font-weight: 700;
+      color: #78350f;
+      margin-top: 12px !important;
+      margin-bottom: 4px !important;
+    }
+
+    .notice-highlight-line:first-child {
+      margin-top: 0 !important;
+    }
+
+    .inline-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      color: #b45309;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .notice-divider {
+      border: none;
+      border-top: 1px dashed #fbbf24;
+      margin: 14px 0;
+    }
+
+    .reset-btn {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">2026-2 교직원 생성형 AI 지원</div>
+      <h1>생성형 AI 구매 계정 조회</h1>
+      <p>신청 정보를 입력하시면 계정 ID, 임시 비밀번호 및 서비스별 유의사항과 접속 가이드를 확인하실 수 있습니다.</p>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <form id="lookupForm" class="card" novalidate>
+      <div class="form-group">
+        <label class="field-label" for="teacherName">1. 선생님 성함</label>
+        <input type="text" id="teacherName" placeholder="예: 홍길동" autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <span class="field-label">2. 신청 시작 월 선택</span>
+        <div class="option-grid-2">
+          <label class="choice-card">
+            <input type="radio" name="startMonth" value="12" checked />
+            <span class="choice-box">
+              <span class="main">12월 시작</span>
+              <span class="sub">2026년 12월 개시</span>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="startMonth" value="1" />
+            <span class="choice-box">
+              <span class="main">1월 시작</span>
+              <span class="sub">2027년 1월 개시</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="teacherPhone">3. 휴대전화 번호</label>
+        <input type="tel" id="teacherPhone" inputmode="tel" maxlength="13" placeholder="010-0000-0000" />
+      </div>
+
+      <div class="form-group">
+        <span class="field-label">4. 신청한 AI 서비스</span>
+        <div class="option-grid-3">
+          <label class="choice-card">
+            <input type="radio" name="service" value="GPT" checked />
+            <span class="choice-box">
+              <span class="main">ChatGPT</span>
+              <span class="sub">GPT</span>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="service" value="제미나이" />
+            <span class="choice-box">
+              <span class="main">Gemini</span>
+              <span class="sub">제미나이</span>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="service" value="클로드" />
+            <span class="choice-box">
+              <span class="main">Claude</span>
+              <span class="sub">클로드</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">
+        내 계정 및 유의사항 조회하기
+      </button>
+    </form>
+
+    <div id="resultSection">
+      <div class="card">
+        <div class="result-header">
+          <div class="result-title"><span id="resName"></span> 선생님 계정 안내</div>
+          <span class="service-pill" id="resService"></span>
+        </div>
+
+        <div class="meta-row">
+          <span>신청 구분: <strong id="resMonth"></strong></span>
+          <span>시작일: <strong id="resStartDate"></strong></span>
+        </div>
+
+        <div class="cred-box">
+          <div class="cred-label">계정 ID</div>
+          <div class="cred-value-row">
+            <div class="cred-value" id="resId"></div>
+            <button type="button" class="copy-btn" id="copyIdBtn">복사</button>
+          </div>
+        </div>
+
+        <div class="cred-box">
+          <div class="cred-label">임시 비밀번호</div>
+          <div class="cred-value-row">
+            <div class="cred-value" id="resPw"></div>
+            <button type="button" class="copy-btn" id="copyPwBtn">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="guideCard" class="guide-card">
+        <div class="guide-desc">📌 로그인 전 아래 접속 방법 안내 문서를 먼저 확인해 주세요.</div>
+        <a id="guideLinkBtn" class="guide-btn" href="#" target="_blank" rel="noopener noreferrer">
+          📖 대여 계정 접속 방법 안내 보기
+        </a>
+      </div>
+
+      <div class="notice-card">
+        <div class="notice-header">⚠️ <span id="noticeServiceTitle"></span> 필수 유의사항</div>
+        <div id="noticeBody" class="notice-content"></div>
+      </div>
+
+      <button type="button" id="resetBtn" class="reset-btn">다시 조회하기</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var toastTimer = null;
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function showError(msg) {
+        var box = byId('errorBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+
+      function hideError() {
+        var box = byId('errorBox');
+        if (!box) return;
+        box.style.display = 'none';
+      }
+
+      function getCheckedValue(name) {
+        var el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+      }
+
+      function formatPhoneInput(input) {
+        var nums = input.value.replace(/[^0-9]/g, '').slice(0, 11);
+        if (nums.length < 4) {
+          input.value = nums;
+        } else if (nums.length < 8) {
+          input.value = nums.slice(0, 3) + '-' + nums.slice(3);
+        } else {
+          input.value = nums.slice(0, 3) + '-' + nums.slice(3, 7) + '-' + nums.slice(7);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNoticeToHtml(rawText) {
+        var lines = String(rawText || '').split('\n');
+        var htmlLines = [];
+        var inlineUrlRegex = new RegExp('(https?://[^\\s\\x3c]+)', 'gi');
+
+        for (var i = 0; i < lines.length; i++) {
+          var trimmed = lines[i].trim();
+          if (!trimmed) continue;
+
+          if (/^https?:\/\/\S+$/i.test(trimmed)) {
+            var safeUrl = escapeHtml(trimmed);
+            htmlLines.push(
+              '<p><a class="inline-doc-link" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">📎 안내 자료 바로 열기</a></p>'
+            );
+            continue;
+          }
+
+          var safeLine = escapeHtml(trimmed);
+          safeLine = safeLine.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+          safeLine = safeLine.replace(
+            inlineUrlRegex,
+            '<a class="inline-doc-link" href="$1" target="_blank" rel="noopener noreferrer">📎 안내 자료 열기</a>'
+          );
+
+          var isHeadingLine =
+            /^\d+\)\s/.test(trimmed) ||
+            /^[●★■▶]/.test(trimmed) ||
+            /^\[.+\]$/.test(trimmed);
+
+          if (isHeadingLine) {
+            htmlLines.push('<p class="notice-highlight-line">' + safeLine + '</p>');
+          } else {
+            htmlLines.push('<p>' + safeLine + '</p>');
+          }
+        }
+
+        return htmlLines.join('');
+      }
+
+      function setLoading(isLoading) {
+        var btn = byId('submitBtn');
+        if (!btn) return;
+        btn.disabled = isLoading;
+        if (isLoading) {
+          btn.innerHTML = '<div class="spinner"></div> 조회 중입니다...';
+        } else {
+          btn.textContent = '내 계정 및 유의사항 조회하기';
+        }
+      }
+
+      function handleLookup(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        hideError();
+
+        var name = byId('teacherName').value.trim();
+        var phone = byId('teacherPhone').value.trim();
+        var startMonth = getCheckedValue('startMonth');
+        var service = getCheckedValue('service');
+
+        if (!name) {
+          showError('선생님 성함을 입력해 주세요.');
+          byId('teacherName').focus();
+          return;
+        }
+
+        if (phone.replace(/[^0-9]/g, '').length < 10) {
+          showError('휴대전화 번호 11자리를 정확히 입력해 주세요.');
+          byId('teacherPhone').focus();
+          return;
+        }
+
+        var payload = {
+          name: name,
+          startMonth: startMonth,
+          phone: phone,
+          service: service
+        };
+
+        setLoading(true);
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(onLookupSuccess)
+            .withFailureHandler(onLookupFailure)
+            .lookupAccount(payload);
+          return;
+        }
+
+        var apiUrl = (typeof APPS_SCRIPT_URL !== 'undefined') ? String(APPS_SCRIPT_URL).trim() : '';
+        if (!apiUrl || apiUrl.indexOf('http') !== 0) {
+          setLoading(false);
+          showError('관리자 설정 필요: index.html 파일 상단의 APPS_SCRIPT_URL에 웹앱 주소를 입력해 주세요.');
+          return;
+        }
+
+        fetch(apiUrl, {
+          method: 'POST',
+          credentials: 'omit',
+          body: JSON.stringify(payload)
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('HTTP ' + response.status);
+            }
+            return response.json();
+          })
+          .then(onLookupSuccess)
+          .catch(onLookupFailure);
+      }
+
+      function onLookupSuccess(res) {
+        setLoading(false);
+
+        if (!res || !res.success) {
+          showError((res && res.message) || '조회에 실패했습니다.');
+          return;
+        }
+
+        var d = res.data;
+        byId('resName').textContent = d.name;
+        byId('resService').textContent = d.serviceDisplay;
+        byId('resMonth').textContent = d.startMonth + '월 시작';
+        byId('resStartDate').textContent = d.startDate || '-';
+        byId('resId').textContent = d.accountId;
+        byId('resPw').textContent = d.tempPassword;
+
+        var guideCard = byId('guideCard');
+        var guideLinkBtn = byId('guideLinkBtn');
+        var targetGuideUrl = d.guideUrl || d.individualLink;
+
+        if (targetGuideUrl) {
+          guideLinkBtn.href = targetGuideUrl;
+          guideLinkBtn.textContent = '📖 ' + d.serviceDisplay + ' 대여 계정 접속 방법 안내';
+          guideCard.style.display = 'block';
+        } else {
+          guideCard.style.display = 'none';
+        }
+
+        byId('noticeServiceTitle').textContent = d.serviceDisplay;
+        var sections = [];
+
+        if (d.serviceNotices && d.serviceNotices.length > 0) {
+          sections.push(formatNoticeToHtml(d.serviceNotices.join('\n\n')));
+        }
+        if (d.commonNotices && d.commonNotices.length > 0) {
+          sections.push(
+            '<p class="notice-highlight-line">[공통 유의사항]</p>' +
+            formatNoticeToHtml(d.commonNotices.join('\n\n'))
+          );
+        }
+        if (sections.length === 0) {
+          sections.push('<p>최초 로그인 후 반드시 비밀번호를 변경하여 사용해 주시기 바랍니다.</p>');
+        }
+
+        byId('noticeBody').innerHTML = sections.join('<hr class="notice-divider" />');
+
+        byId('lookupForm').style.display = 'none';
+        byId('resultSection').style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+
+      function onLookupFailure(err) {
+        setLoading(false);
+        var detail = err && err.message ? '\n(' + err.message + ')' : '';
+        showError('서버 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.' + detail);
+      }
+
+      function resetView() {
+        hideError();
+        byId('resultSection').style.display = 'none';
+        byId('lookupForm').style.display = 'block';
+      }
+
+      function copyText(elementId, label) {
+        var el = byId(elementId);
+        var text = el ? el.textContent : '';
+        if (!text) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label + '가 복사되었습니다.');
+          }, function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label + '가 복사되었습니다.');
+        } catch (e) {
+          showToast('직접 길게 눌러 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function showToast(msg) {
+        var toast = byId('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2000);
+      }
+
+      function init() {
+        var form = byId('lookupForm');
+        var phoneInput = byId('teacherPhone');
+        var copyIdBtn = byId('copyIdBtn');
+        var copyPwBtn = byId('copyPwBtn');
+        var resetBtn = byId('resetBtn');
+
+        if (form) form.addEventListener('submit', handleLookup);
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function () {
+            formatPhoneInput(phoneInput);
+          });
+        }
+        if (copyIdBtn) {
+          copyIdBtn.addEventListener('click', function () {
+            copyText('resId', '계정 ID');
+          });
+        }
+        if (copyPwBtn) {
+          copyPwBtn.addEventListener('click', function () {
+            copyText('resPw', '임시 비밀번호');
+          });
+        }
+        if (resetBtn) resetBtn.addEventListener('click', resetView);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
